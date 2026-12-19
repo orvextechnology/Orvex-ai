@@ -132,7 +132,7 @@ header{padding:9px 12px}
     <input id="password" class="field" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
     <div class="auth-buttons">
       <button id="createAccountBtn" class="btn primary" type="button">Create Account</button>
-      <button id="loginBtn" class="btn" type="button" onclick="alert(typeof login)">Log In</button>
+      <button id="loginBtn" class="btn" type="button">Log In</button>
     </div>
     <div id="authStatus" class="status" aria-live="polite"></div>
   </section>
@@ -293,10 +293,7 @@ async function logout(){
 }
 
 document.getElementById("createAccountBtn").onclick = createAccount;
-document.getElementById("loginBtn").onclick = function(){
-  alert("Login function found");
-  login();
-};
+document.getElementById("loginBtn").onclick = login;
 document.getElementById("logoutBtn").addEventListener("click",logout);
 
 auth.onAuthStateChanged(async user=>{
@@ -771,7 +768,7 @@ async function sendMessage(){
           if(!raw||raw==="[DONE]")continue;
 
           let chunk;
-          ry{
+          try{
             chunk=JSON.parse(raw);
           }catch(e){
             console.warn("Skipping invalid stream event:",raw);
