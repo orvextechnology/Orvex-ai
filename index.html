@@ -108,6 +108,46 @@ header{padding:9px 12px}
 .compose-row{flex-wrap:wrap}
 #prompt{flex-basis:100%}
 }
+  .features{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:22px;
+}
+
+.feature{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height:115px;
+  padding:17px;
+  color:#fff;
+  text-align:left;
+  background:linear-gradient(145deg,#17264a,#101a35);
+  border:1px solid #34466c;
+  border-radius:14px;
+  font-size:23px;
+}
+
+.feature strong{
+  font-size:14px;
+  color:#c4b5fd;
+}
+
+.feature small{
+  font-size:12px;
+  line-height:1.5;
+  color:#aab5d1;
+}
+
+.feature:hover{
+  border-color:#8b5cf6;
+  transform:translateY(-2px);
+}
+
+@media(max-width:390px){
+  .features{grid-template-columns:1fr}
+       }
 </style>
 </head>
 
@@ -151,18 +191,43 @@ header{padding:9px 12px}
       </div>
 
       <div id="messages" aria-live="polite">
-        <div class="welcome" id="welcome">
-          <img class="welcome-logo" src="/icons/orvex.svg" alt="ORVEX">
-          <h1>Welcome to ORVEX AI</h1>
-          <p>Your intelligent AI assistant. Ask questions, upload images, or use your voice.</p>
-          <div class="features">
-            <div class="feature">💬 AI Conversations</div>
-            <div class="feature">🖼️ Image Understanding</div>
-            <div class="feature">🎨 Image Generation</div>
-            <div class="feature">🎙️ Voice Assistant</div>
-          </div>
-        </div>
-      </div>
+       <div class="welcome" id="welcome">
+  <img class="welcome-logo" src="/icons/orvex.svg" alt="ORVEX">
+  <h1>Welcome to ORVEX AI</h1>
+  <p>Your intelligent assistant. What would you like to do today?</p>
+
+  <div class="features">
+    <button class="feature" onclick="quickMode('chat','Ask ORVEX AI anything...')">
+      💬 <strong>AI Chat</strong>
+      <small>Ask anything and get intelligent answers.</small>
+    </button>
+
+    <button class="feature" onclick="quickMode('chat','Search the web for: ')">
+      🌐 <strong>Web Search</strong>
+      <small>Explore information and research topics.</small>
+    </button>
+
+    <button class="feature" onclick="quickMode('chat','Translate this into English: ')">
+      🌍 <strong>Translate</strong>
+      <small>Translate text between languages.</small>
+    </button>
+
+    <button class="feature" onclick="quickMode('understand_image','Describe and analyze this image.')">
+      🖼️ <strong>Analyze Image</strong>
+      <small>Understand and examine pictures.</small>
+    </button>
+
+    <button class="feature" onclick="quickMode('generate_image','Generate an image of ')">
+      🎨 <strong>Generate Image</strong>
+      <small>Create images from your ideas.</small>
+    </button>
+
+    <button class="feature" onclick="quickMode('edit_image','Edit this uploaded image: ')">
+      ✨ <strong>Edit Image</strong>
+      <small>Transform an uploaded picture.</small>
+    </button>
+  </div>
+       </div>
 
       <div class="composer">
         <div class="composer-tools">
