@@ -62,6 +62,16 @@ main{width:100%;max-width:1200px;margin:auto;padding:22px 16px}
 .message img{display:block;max-width:100%;max-height:420px;margin-top:12px;border-radius:10px}
 .formatted-answer{line-height:1.7}
 .formatted-answer p{margin:0 0 12px}
+  .formatted-answer a{
+  color:#38bdf8;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+
+.formatted-answer a:hover{
+  color:#a78bfa;
+}
 .formatted-answer h2,.formatted-answer h3{margin:18px 0 8px;color:#c4b5fd}
 .formatted-answer ul,.formatted-answer ol{padding-left:24px;margin:8px 0 14px}
 .formatted-answer li{margin:5px 0}
@@ -335,11 +345,46 @@ function clearChat(){
   newChat();
 }
 
+
 function formatAnswer(input){
   const escaped=String(input||"")
     .replace(/&/g,"&amp;")
     .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;");
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+
+  function formatLinks(text){
+    const pattern=/https?:\/\/[^\s<]+|www\.[^\s<]+/gi;
+    let result="";
+    let last=0;
+    let match;
+
+    while((match=pattern.exec(text))!==null){
+      let url=match[0];
+      let trailing="";
+
+      const punctuation=url.match(/[.,!?;:)]+$/);
+      if(punctuation){
+        trailing=punctuation[0];
+        url=url.slice(0,-trailing.length);
+      }
+
+      result+=text.slice(last,match.index);
+
+      const href=url.startsWith("www.")
+        ?"https://"+url
+        :url;
+
+      result+=`<a href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>${trailing}`;
+
+      last=pattern.lastIndex;
+    }
+
+    result+=text.slice(last);
+
+    return result.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>");
+  }
 
   const lines=escaped.split("\n");
   let html="";
@@ -366,7 +411,7 @@ function formatAnswer(input){
 
     if(heading){
       closeList();
-      html+=`<h3>${heading[1]}</h3>`;
+      html+=`<h3>${formatLinks(heading[1])}</h3>`;
       continue;
     }
 
@@ -383,17 +428,19 @@ function formatAnswer(input){
         listType=type;
       }
 
-      html+=`<li>${numbered?numbered[1]:bullet[1]}</li>`;
+      html+=`<li>${formatLinks(numbered?numbered[1]:bullet[1])}</li>`;
       continue;
     }
 
     closeList();
-    html+=`<p>${line.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")}</p>`;
+    html+=`<p>${formatLinks(line)}</p>`;
   }
 
   closeList();
+
   return `<div class="formatted-answer">${html}</div>`;
 }
+
 
 function addMessage(role,text,imageUrl=null){
   const welcome=document.getElementById("welcome");
