@@ -729,7 +729,11 @@ function clearImagePreview(){
   const input=document.getElementById("imageInput");
   if(input)input.value="";
 }
-
+function quickMode(mode,message){
+  document.getElementById("mode").value=mode;
+  promptInput.value=message;
+  promptInput.focus();
+    }
 async function sendMessage(){
   if(isSending)return;
 
