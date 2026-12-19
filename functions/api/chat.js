@@ -307,14 +307,15 @@ ${message || "Please examine the attached image."}`;
     
     let streamResponse;
 
-        const data = await callGemini(
-      "gemini-2.5-flash",
-      parts,
-      {
-        temperature: 0.6,
-        maxOutputTokens: 1200
-      }
-    );
+        
+const data = await callGemini(
+  "gemini-3.5-flash-lite",
+  parts,
+  {
+    temperature: 0.6,
+    maxOutputTokens: 1200
+  }
+);
 
     const answer = (data.candidates?.[0]?.content?.parts || [])
       .map(part => part.text || "")
